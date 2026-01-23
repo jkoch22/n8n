@@ -17,13 +17,13 @@ const versionDescription: INodeTypeDescription = {
 	icon: 'file:removeDuplicates.svg',
 	group: ['transform'],
 	subtitle: '',
-	version: [2],
+	version: 2,
 	description: 'Delete items with matching field values',
 	defaults: {
 		name: 'Remove Duplicates',
 	},
 	inputs: [NodeConnectionTypes.Main],
-	outputs: [NodeConnectionTypes.Main],
+	outputs: [NodeConnectionTypes.Main, NodeConnectionTypes.Main],
 	outputNames: ['Kept', 'Discarded'],
 	hints: [
 		{

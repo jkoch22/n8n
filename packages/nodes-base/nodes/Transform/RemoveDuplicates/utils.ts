@@ -160,11 +160,16 @@ export function removeDuplicateInputItems(context: IExecuteFunctions, items: INo
 		(_, index) => !removedIndexes.includes(index),
 	);
 
+	const discardedItems: INodeExecutionData[] = items.filter((_, index) =>
+		removedIndexes.includes(index),
+	);
+
 	if (removeOtherFields) {
 		updatedItems = updatedItems.map((item, index) => ({
-			json: pick(item.json, ...keys),
+			json: pick(item.json, keys),
 			pairedItem: { item: index },
 		}));
 	}
-	return [updatedItems];
+
+	return [updatedItems, discardedItems];
 }
